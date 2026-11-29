@@ -1138,6 +1138,7 @@ const runCartCheckout = withButtonLoading(cartCheckoutBtn, '담는 중...', asyn
     const productId = getOrderValue(orderParams, 'productId');
     const productUrl = resolveProductUrl(); // 구입했던 제품 페이지 주소(제품바로가기용)
     const paper = getOrderValue(orderParams, 'paper');
+    const productNameParam = (getOrderValue(orderParams, 'productName') || '').trim();
     const ink = getOrderValue(orderParams, 'ink');
     const qty = getOrderValue(orderParams, 'qty');
     const count = getOrderValue(orderParams, 'count');
@@ -1153,7 +1154,7 @@ const runCartCheckout = withButtonLoading(cartCheckoutBtn, '담는 중...', asyn
 
     // 5. 장바구니에 담을 객체 생성 (주문정보가 없으면 기존 기본값으로 대체)
     const newItem = {
-        item: paper ? `명함 (${paper})` : '커스텀 인쇄물',
+        item: productNameParam ? (paper ? `${productNameParam} (${paper})` : productNameParam) : (paper ? `명함 (${paper})` : '커스텀 인쇄물'),
         qty: qty || 1,
         count: count || 1,
         width: width || orderParams.get('width') || '',
