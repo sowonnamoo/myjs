@@ -1160,6 +1160,7 @@ const runCartCheckout = withButtonLoading(cartCheckoutBtn, '담는 중...', asyn
         width: width || orderParams.get('width') || '',
         height: height || orderParams.get('height') || '',
         price: priceNumber,
+        productName: productNameParam,  // [추가] 카트 화면 최상단에 표시할 제품명
         paper,
         ink,
         weight,
