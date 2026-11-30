@@ -4593,6 +4593,7 @@ const count = Math.max(1, parseInt(orderData.count, 10) || 1);
           // 3) 붉은선에 너무 가까운 글씨가 있는지 검사 — 위와 동일하게 선택할 수 있게 함.
           if (isTextNearRedLine()) {
             const choice = await showWarningChoiceModal(
+              (isDouble ? `<b>[${label}]</b> ` : '') + // 양면접수 시 어느 면(앞면/뒷면)의 경고인지 앞에 표시
               `<b>붉은선 가까이 글씨가 있는 주문건 입니다.</b><br>` +
               `재단시 글씨가 잘릴 수 있사오니 염두후 다음페이지로 이동 바랍니다.`
             );
