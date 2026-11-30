@@ -4588,56 +4588,7 @@ const count = Math.max(1, parseInt(orderData.count, 10) || 1);
           floatingSaveBtn.textContent = `${label} 확인 중...`;
           await loadDesignForExport(i, side);
 
-          // 2) 회색선(도련)까지 이미지가 채워졌는지 검사 — 강제로 막지 않고 주의사항을
-          // 보여주되, "수정하기"를 고르면 원래 보던 화면으로 되돌리고 여기서 멈춰서 계속
-          // 편집할 수 있게 하고, "무시하고 진행하기"를 고르면 그대로 다음 단계로 진행함
-          // (요청: "경고창에 수정하기 버튼... 무시하고 진행하기 두 버튼").
-          if (!isFullyBled()) {
-            const choice = await showWarningChoiceModal(
-              `<b>사각박스 가장자리 회색선 까지 이미지가 채워지지 않은 주문입니다.</b><br>` +
-              `가급적 배경을 채워주신후 상품담기 해주세요.`,
-              { showFillWhite: true }
-            );
-            if (choice === 'fill') {
-              // 🎨 바탕채우기 > "바탕생성(흰 바탕)"과 같은 방식: 캔버스 전체 크기의 흰 사각형을 만들어
-              // 맨 뒤로 보냄(이 기능으로 만든 기존 배경이 있으면 먼저 지움). 지금 검사 중인 장에 적용하고
-              // 그 장을 편집 화면에 띄워서 결과를 확인한 뒤 다시 상품담기를 누르게 함.
-              canvas.getObjects().filter((o) => o && o.isCanvasBgFill).forEach((o) => canvas.remove(o));
-              const whiteBg = new fabric.Rect({
-                left: 0, top: 0, originX: 'left', originY: 'top',
-                width: CANVAS_W, height: CANVAS_H,
-                fill: '#ffffff', stroke: '', strokeWidth: 0
-              });
-              whiteBg.isCanvasBgFill = true;
-              canvas.add(whiteBg);
-              canvas.sendToBack(whiteBg);
-              designData[i][side] = serializeCurrentCanvas();
-              currentIdx = i;
-              currentSide = side;
-              await new Promise((resolve) => {
-                loadCanvasObjects(designData[i][side], () => {
-                  resetHistory();
-                  guideRect.visible = wasBoxVisible; outerGuideRect.visible = wasBoxVisible; gridGuide.visible = wasGridVisible;
-                  canvas.renderAll();
-                  renderTabs();
-                  resolve();
-                });
-              });
-              floatingSaveBtn.disabled = false;
-              floatingSaveBtn.textContent = originalBtnText;
-              showBottomHintToast(`${label}에 흰색 배경을 채웠어요. 확인 후 다시 상품담기를 눌러주세요.`);
-              return;
-            }
-            if (choice === 'fix') {
-              await loadDesignForExport(originalIdx, originalSide);
-              guideRect.visible = wasBoxVisible; outerGuideRect.visible = wasBoxVisible; gridGuide.visible = wasGridVisible;
-              canvas.renderAll();
-              renderTabs();
-              floatingSaveBtn.disabled = false;
-              floatingSaveBtn.textContent = originalBtnText;
-              return;
-            }
-          }
+          // [제거] "사각박스 가장자리 회색선까지 이미지가 채워지지 않은 주문" 경고창은 요청에 따라 없앰.
 
           // 3) 붉은선에 너무 가까운 글씨가 있는지 검사 — 위와 동일하게 선택할 수 있게 함.
           if (isTextNearRedLine()) {
