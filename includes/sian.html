@@ -1139,6 +1139,7 @@ const runCartCheckout = withButtonLoading(cartCheckoutBtn, '담는 중...', asyn
     const productUrl = resolveProductUrl(); // 구입했던 제품 페이지 주소(제품바로가기용)
     const paper = getOrderValue(orderParams, 'paper');
     const productNameParam = (getOrderValue(orderParams, 'productName') || '').trim();
+    const sizeNameParam = (getOrderValue(orderParams, 'sizeName') || '').trim(); // [추가] 규격사이즈 옵션이름
     const ink = getOrderValue(orderParams, 'ink');
     const qty = getOrderValue(orderParams, 'qty');
     const count = getOrderValue(orderParams, 'count');
@@ -1160,6 +1161,7 @@ const runCartCheckout = withButtonLoading(cartCheckoutBtn, '담는 중...', asyn
         width: width || orderParams.get('width') || '',
         height: height || orderParams.get('height') || '',
         price: priceNumber,
+        sizeName: sizeNameParam,        // [추가] 규격사이즈 옵션이름(예: 핸디형)
         productName: productNameParam,  // [추가] 카트 화면 최상단에 표시할 제품명
         paper,
         ink,
